@@ -1,30 +1,18 @@
 import Quickshell
 import QtQuick
+import "modules/bar"
+import "modules/wallpaper"
 
 ShellRoot {
     Variants {
         model: Quickshell.screens
 
-        PanelWindow {
-            required property var modelData
-            screen: modelData
+        Wallpaper {}
+    }
 
-            anchors {
-                top: true
-                left: true
-                right: true
-            }
+    Variants {
+        model: Quickshell.screens
 
-            implicitHeight: 40
-            color: "#160b29"
-
-            Text {
-                anchors.centerIn: parent
-                text: "M I D N I G H T  R A D I O"
-                color: "#e879f9"
-                font.pixelSize: 16
-                font.bold: true
-            }
-        }
+        Bar {}
     }
 }
