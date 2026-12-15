@@ -2,11 +2,11 @@
 
 
 cursor {
-    xcursor-theme "Sweet-cursors"
+    xcursor-theme "Bibata-Rainbow-Modern"
     xcursor-size 24
 }
-spawn-at-startup "noctalia"
-spawn-at-startup "gentoo-pipewire-launcher"
+spawn-at-startup "quickshell"
+
 prefer-no-csd
 input {
     disable-power-key-handling
@@ -31,15 +31,15 @@ input {
     }
 }
 
-output "DP-5" {
-    mode "2560x1440@143.972"
+output "DP-2" {
+    mode "3440x1440@239.999"
     position x=0 y=0
+    focus-at-startup
 }
 
-output "DP-4" {
+output "DP-1" {
     mode "2560x1440@143.972"
-    position x=2560 y=0
-    focus-at-startup
+    position x=0 y=0
 }
 
 layout {
@@ -140,7 +140,7 @@ binds {
     XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
     XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
-    Mod+O { spawn "opera";}
+    Mod+O { spawn "firefox";}
     Mod+S { spawn "steam";}
     Mod+V { spawn "vesktop-bin";}
     Mod+Q repeat=false { close-window; }
@@ -256,5 +256,3 @@ debug {
     wait-for-frame-completion-before-queueing
     emulate-zero-presentation-time
 }
-
-include "noctalia.kdl"

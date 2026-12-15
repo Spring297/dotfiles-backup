@@ -1,50 +1,94 @@
 {
-  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
-
-
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
-   "type": "kitty",
-   "source": "~/Pictures/Samurai.png"
-
-
-  },
-
-  "display": {
-    "color": {
-      "keys": "#b56cff",
-      "title": "#ffb86b"
+    "type": "kitty",
+    "source": "/home/Spring/.config/fastfetch/logos/Vaporwave.png",
+    "width": 50,
+    "padding": {
+      "top": 1,
+      "left": 1,
+      "right": 3
     }
-  },  
-
-
-"modules": [
+  },
+  "display": {
+    "separator": "  ❯  ",
+    "color": {
+      "keys": "38;2;212;91;219",
+      "title": "38;2;67;207;245",
+      "output": "38;2;228;217;245",
+      "separator": "38;2;168;121;245"
+    },
+    "key": {
+      "width": 0
+    }
+  },
+  "modules": [
     "title",
     "separator",
-    "os",
-    "host",
-    "kernel",
-    "uptime",
-    "packages",
-    "shell",
-    "display",
-    "de",
-    "wm",
-    "wmtheme",
-    "theme",
-    "icons",
-    "font",
-    "cursor",
-    "terminal",
-    "terminalfont",
-    "cpu",
-    "gpu",
-    "memory",
-    "swap",
-    "disk",
-    "localip",
-    "battery",
-    "poweradapter",
-    "locale",
+    {
+      "type": "os",
+      "key": "OS        "
+    },
+    {
+      "type": "host",
+      "key": "Host      "
+    },
+    {
+      "type": "kernel",
+      "key": "Kernel    "
+    },
+    {
+      "type": "uptime",
+      "key": "Uptime    "
+    },
+    {
+      "type": "packages",
+      "key": "Packages  "
+    },
+    {
+      "type": "shell",
+      "key": "Shell     "
+    },
+    {
+      "type": "de",
+      "key": "DE        "
+    },
+    {
+      "type": "wm",
+      "key": "WM        "
+    },
+    {
+      "type": "wmtheme",
+      "key": "WM Theme  "
+    },
+    {
+      "type": "theme",
+      "key": "Theme     "
+    },
+    {
+      "type": "icons",
+      "key": "Icons     "
+    },
+    {
+      "type": "terminal",
+      "key": "Terminal  "
+    },
+    {
+      "type": "cpu",
+      "key": "CPU       "
+    },
+    {
+      "type": "gpu",
+      "key": "GPU {1}     "
+    },
+    {
+      "type": "memory",
+      "key": "Memory    "
+    },
+    {
+      "type": "disk",
+      "key": "Disk (/)  "
+    },
     "break",
     "colors"
   ]
