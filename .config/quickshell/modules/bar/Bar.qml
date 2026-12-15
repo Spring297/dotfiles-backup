@@ -24,26 +24,22 @@ PanelWindow {
         anchors.leftMargin: Theme.margin
         anchors.verticalCenter: parent.verticalCenter
 
-        minimumWidth: 240
+        minimumWidth: 180
 
-        Text {
-            text: "● MIDNIGHT"
-
-            color: Theme.pink
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSize
-            font.bold: true
+        Workspaces {
+            outputName: bar.screen.name
         }
     }
 
-// Center section
-PanelSection {
-    anchors.centerIn: parent
+    // Center section
+    PanelSection {
+        anchors.centerIn: parent
 
-    minimumWidth: 320
+        minimumWidth: 320
 
-    Radio {}
-}
+        Radio {}
+    }
+
     // Right section
     PanelSection {
         anchors.right: parent.right
