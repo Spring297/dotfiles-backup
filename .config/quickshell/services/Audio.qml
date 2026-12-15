@@ -22,6 +22,13 @@ Singleton {
 
         running: true
 
+        onExited: {
+            root.active = false
+            root.bars = Array(root.barCount).fill(0)
+            silenceTimer.stop()
+            retryTimer.restart()
+        }
+
         stdout: SplitParser {
             onRead: line => {
                 let values = line.trim()
@@ -33,14 +40,15 @@ Singleton {
                     !values.every(v => Number.isFinite(v)))
                     return
 
-root.bars = values.map((v, i) => {
-    let target = Math.max(0, Math.min(1, v / 100))
-    let previous = root.bars[i] || 0
+                root.bars = values.map((v, i) => {
+                    let target = Math.max(0, Math.min(1, v / 100))
+                    let previous = root.bars[i] || 0
 
-    let smoothing = target > previous ? 0.35 : 0.12
+                    let smoothing = target > previous ? 0.35 : 0.12
 
-    return previous + (target - previous) * smoothing
-})
+                    return previous + (target - previous) * smoothing
+                })
+
                 if (root.bars.some(v => v > 0.02)) {
                     root.active = true
                     silenceTimer.restart()
@@ -58,5 +66,13 @@ root.bars = values.map((v, i) => {
             root.active = false
             root.bars = Array(root.barCount).fill(0)
         }
+    }
+
+    Timer {
+        id: retryTimer
+        interval: 2000
+        repeat: false
+
+        onTriggered: cava.running = true
     }
 }
