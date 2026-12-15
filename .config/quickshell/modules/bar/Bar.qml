@@ -36,22 +36,14 @@ PanelWindow {
         }
     }
 
-    // Center section
-    PanelSection {
-        anchors.centerIn: parent
+// Center section
+PanelSection {
+    anchors.centerIn: parent
 
-        minimumWidth: 320
+    minimumWidth: 320
 
-        Text {
-            text: "M I D N I G H T  R A D I O"
-
-            color: Theme.pink
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSize
-            font.bold: true
-        }
-    }
-
+    Radio {}
+}
     // Right section
     PanelSection {
         anchors.right: parent.right
