@@ -4,8 +4,13 @@ import "modules/bar"
 import "modules/wallpaper"
 import "modules/launcher"
 import "modules/notifications"
+import "services"
 
 ShellRoot {
+    Component.onCompleted: {
+        Maintenance.refresh()
+    }
+
     Variants {
         model: Quickshell.screens
 

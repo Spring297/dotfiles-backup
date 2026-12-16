@@ -10,6 +10,11 @@ Rectangle {
     property bool telemetryMode: false
     property bool subscribed: false
 
+    readonly property real maintenanceWidth:
+        Maintenance.rebootRequired
+            ? maintenanceIndicator.implicitWidth + 13
+            : 0
+
     readonly property real contentWidth:
         telemetryMode
             ? telemetryView.implicitWidth
@@ -25,6 +30,7 @@ Rectangle {
     implicitWidth: contentWidth
         + notificationIndicator.implicitWidth
         + 13
+        + maintenanceWidth
 
     color: Theme.surface
     radius: Theme.radius
@@ -68,12 +74,73 @@ Rectangle {
         id: panelHover
     }
 
+    // Midnight Maintenance region
+
+    Item {
+        id: maintenanceArea
+
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+
+        width: root.maintenanceWidth
+
+        clip: true
+
+        Behavior on width {
+            NumberAnimation {
+                duration: 350
+                easing.type: Easing.OutCubic
+            }
+        }
+
+        MaintenanceIndicator {
+            id: maintenanceIndicator
+
+            anchors.left: parent.left
+            anchors.leftMargin: 6
+
+            anchors.verticalCenter:
+                parent.verticalCenter
+
+            width: implicitWidth
+            height: implicitHeight
+
+            opacity: Maintenance.rebootRequired
+                ? 1
+                : 0
+
+            enabled: Maintenance.rebootRequired
+
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: 220
+                    easing.type: Easing.InOutQuad
+                }
+            }
+        }
+
+        Rectangle {
+            anchors.right: parent.right
+
+            anchors.verticalCenter:
+                parent.verticalCenter
+
+            width: 1
+            height: parent.height - 16
+
+            color: "#35264F"
+
+            opacity: maintenanceIndicator.opacity
+        }
+    }
+
     // Clock and telemetry region
 
     Item {
         id: statusArea
 
-        anchors.left: parent.left
+        anchors.left: maintenanceArea.right
         anchors.right: separator.left
         anchors.top: parent.top
         anchors.bottom: parent.bottom
@@ -153,7 +220,7 @@ Rectangle {
         }
     }
 
-    // Divider
+    // Notification divider
 
     Rectangle {
         id: separator
@@ -172,7 +239,7 @@ Rectangle {
         color: "#35264F"
     }
 
-    // Independent notification controls
+    // Midnight Dispatch controls
 
     NotificationIndicator {
         id: notificationIndicator

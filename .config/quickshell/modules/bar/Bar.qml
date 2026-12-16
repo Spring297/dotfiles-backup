@@ -34,12 +34,10 @@ PanelWindow {
 
     // Center section
 
-    PanelSection {
+    CenterPanel {
+        outputScreen: bar.screen
+
         anchors.centerIn: parent
-
-        minimumWidth: 320
-
-        Radio {}
     }
 
     // Right section
