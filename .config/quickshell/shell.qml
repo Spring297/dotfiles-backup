@@ -3,6 +3,7 @@ import QtQuick
 import "modules/bar"
 import "modules/wallpaper"
 import "modules/launcher"
+import "modules/notifications"
 
 ShellRoot {
     Variants {
@@ -18,4 +19,8 @@ ShellRoot {
     }
 
     Launcher {}
+
+    SignalLog {}
+
+    NotificationOverlay {}
 }

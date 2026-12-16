@@ -5,17 +5,26 @@ import "../../services"
 Rectangle {
     id: root
 
+    required property var outputScreen
+
     property bool telemetryMode: false
     property bool subscribed: false
 
+    readonly property real contentWidth:
+        telemetryMode
+            ? telemetryView.implicitWidth
+                + Theme.panelPadding * 2
+            : Math.max(
+                300,
+                clockView.implicitWidth
+                    + Theme.panelPadding * 2
+            )
+
     implicitHeight: Theme.barHeight
 
-    implicitWidth: telemetryMode
-        ? telemetryView.implicitWidth + Theme.panelPadding * 2
-        : Math.max(
-            300,
-            clockView.implicitWidth + Theme.panelPadding * 2
-        )
+    implicitWidth: contentWidth
+        + notificationIndicator.implicitWidth
+        + 13
 
     color: Theme.surface
     radius: Theme.radius
@@ -23,7 +32,7 @@ Rectangle {
 
     border.width: Theme.borderWidth
 
-    border.color: mouse.containsMouse
+    border.color: panelHover.hovered
         ? Theme.pink
         : Theme.purple
 
@@ -55,72 +64,128 @@ Rectangle {
         }
     }
 
-    Clock {
-        id: clockView
-
-        anchors.horizontalCenter: parent.horizontalCenter
-
-        y: (parent.height - height) / 2
-            + (root.telemetryMode ? -12 : 0)
-
-        opacity: root.telemetryMode ? 0 : 1
-
-        Behavior on opacity {
-            NumberAnimation {
-                duration: 180
-                easing.type: Easing.InOutQuad
-            }
-        }
-
-        Behavior on y {
-            NumberAnimation {
-                duration: 250
-                easing.type: Easing.OutCubic
-            }
-        }
+    HoverHandler {
+        id: panelHover
     }
 
-    Telemetry {
-        id: telemetryView
+    // Clock and telemetry region
 
-        anchors.horizontalCenter: parent.horizontalCenter
+    Item {
+        id: statusArea
 
-        y: (parent.height - height) / 2
-            + (root.telemetryMode ? 0 : 12)
+        anchors.left: parent.left
+        anchors.right: separator.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
 
-        opacity: root.telemetryMode ? 1 : 0
+        clip: true
 
-        Behavior on opacity {
-            SequentialAnimation {
-                PauseAnimation {
-                    duration: root.telemetryMode ? 120 : 0
-                }
+        Clock {
+            id: clockView
 
+            anchors.horizontalCenter:
+                parent.horizontalCenter
+
+            y: (parent.height - height) / 2
+                + (root.telemetryMode ? -12 : 0)
+
+            opacity: root.telemetryMode ? 0 : 1
+
+            Behavior on opacity {
                 NumberAnimation {
-                    duration: 200
+                    duration: 180
                     easing.type: Easing.InOutQuad
                 }
             }
+
+            Behavior on y {
+                NumberAnimation {
+                    duration: 250
+                    easing.type: Easing.OutCubic
+                }
+            }
         }
 
-        Behavior on y {
-            NumberAnimation {
-                duration: 300
-                easing.type: Easing.OutCubic
+        Telemetry {
+            id: telemetryView
+
+            anchors.horizontalCenter:
+                parent.horizontalCenter
+
+            y: (parent.height - height) / 2
+                + (root.telemetryMode ? 0 : 12)
+
+            opacity: root.telemetryMode ? 1 : 0
+
+            Behavior on opacity {
+                SequentialAnimation {
+                    PauseAnimation {
+                        duration: root.telemetryMode
+                            ? 120
+                            : 0
+                    }
+
+                    NumberAnimation {
+                        duration: 200
+                        easing.type: Easing.InOutQuad
+                    }
+                }
+            }
+
+            Behavior on y {
+                NumberAnimation {
+                    duration: 300
+                    easing.type: Easing.OutCubic
+                }
+            }
+        }
+
+        MouseArea {
+            anchors.fill: parent
+
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+
+            onClicked: {
+                root.telemetryMode =
+                    !root.telemetryMode
             }
         }
     }
 
-    MouseArea {
-        id: mouse
+    // Divider
 
-        anchors.fill: parent
+    Rectangle {
+        id: separator
 
-        hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
+        anchors.right:
+            notificationIndicator.left
 
-        onClicked: {
-            root.telemetryMode = !root.telemetryMode
-        }
+        anchors.rightMargin: 6
+
+        anchors.verticalCenter:
+            parent.verticalCenter
+
+        width: 1
+        height: parent.height - 16
+
+        color: "#35264F"
+    }
+
+    // Independent notification controls
+
+    NotificationIndicator {
+        id: notificationIndicator
+
+        outputScreen: root.outputScreen
+
+        anchors.right: parent.right
+        anchors.rightMargin: 6
+
+        anchors.verticalCenter:
+            parent.verticalCenter
+
+        width: implicitWidth
+        height: implicitHeight
     }
 }

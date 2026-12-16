@@ -19,6 +19,7 @@ PanelWindow {
     color: "transparent"
 
     // Left section
+
     PanelSection {
         anchors.left: parent.left
         anchors.leftMargin: Theme.margin
@@ -32,6 +33,7 @@ PanelWindow {
     }
 
     // Center section
+
     PanelSection {
         anchors.centerIn: parent
 
@@ -41,7 +43,10 @@ PanelWindow {
     }
 
     // Right section
+
     RightPanel {
+        outputScreen: bar.screen
+
         anchors.right: parent.right
         anchors.rightMargin: Theme.margin
         anchors.verticalCenter: parent.verticalCenter
