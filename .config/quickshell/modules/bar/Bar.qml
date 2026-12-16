@@ -41,13 +41,9 @@ PanelWindow {
     }
 
     // Right section
-    PanelSection {
+    RightPanel {
         anchors.right: parent.right
         anchors.rightMargin: Theme.margin
         anchors.verticalCenter: parent.verticalCenter
-
-        minimumWidth: 300
-
-        Clock {}
     }
 }

@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import "modules/bar"
 import "modules/wallpaper"
+import "modules/launcher"
 
 ShellRoot {
     Variants {
@@ -15,4 +16,6 @@ ShellRoot {
 
         Bar {}
     }
+
+    Launcher {}
 }
