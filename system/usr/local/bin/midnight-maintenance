@@ -1,0 +1,110 @@
+#!/usr/bin/bash
+
+set -euo pipefail
+
+STATE_DIR="/run/midnight-maintenance"
+KERNEL_FILE="$STATE_DIR/active-kernel"
+REBOOT_FILE="$STATE_DIR/reboot-required"
+
+umask 022
+
+install -d -m 0755 "$STATE_DIR"
+
+detect_kernel() {
+    local release
+    local pkgbase
+
+    release="$(uname -r)"
+    pkgbase="/usr/lib/modules/$release/pkgbase"
+
+    if [[ -r "$pkgbase" ]]; then
+        cat "$pkgbase"
+        return
+    fi
+
+    # Fallback if the running kernel's module
+    # directory has already been removed.
+
+    case "$release" in
+        *-zen)
+            echo "linux-zen"
+            ;;
+        *-lts)
+            echo "linux-lts"
+            ;;
+        *-arch*)
+            echo "linux"
+            ;;
+        *-hardened*)
+            echo "linux-hardened"
+            ;;
+        *)
+            echo "unknown"
+            ;;
+    esac
+}
+
+mark_reboot() {
+    local reason="$1"
+
+    touch "$REBOOT_FILE"
+
+    if ! grep -Fxq -- "$reason" "$REBOOT_FILE"; then
+        printf '%s\n' "$reason" >> "$REBOOT_FILE"
+    fi
+}
+
+case "${1:-}" in
+    pre)
+        detect_kernel > "$KERNEL_FILE"
+        ;;
+
+    post)
+        if [[ -r "$KERNEL_FILE" ]]; then
+            active_kernel="$(cat "$KERNEL_FILE")"
+        else
+            active_kernel="$(detect_kernel)"
+        fi
+
+        while IFS= read -r package; do
+            case "$package" in
+                linux|linux-zen|linux-lts|linux-hardened)
+                    if [[ "$package" == "$active_kernel" ]]; then
+                        mark_reboot "Active kernel updated: $package"
+                    fi
+                    ;;
+
+                amd-ucode)
+                    mark_reboot "AMD CPU microcode changed"
+                    ;;
+
+                intel-ucode)
+                    if grep -q GenuineIntel /proc/cpuinfo; then
+                        mark_reboot "Intel CPU microcode changed"
+                    fi
+                    ;;
+
+                nvidia-open-dkms|nvidia-dkms)
+                    mark_reboot "NVIDIA kernel driver changed"
+                    ;;
+
+                nvidia-utils)
+                    mark_reboot "NVIDIA userspace driver changed"
+                    ;;
+
+                systemd)
+                    mark_reboot "Systemd updated"
+                    ;;
+            esac
+        done
+
+        if [[ -s "$REBOOT_FILE" ]]; then
+            echo "Midnight Maintenance: Restart recommended."
+        fi
+        ;;
+
+    *)
+        echo "Usage: $0 {pre|post}" >&2
+        exit 1
+        ;;
+esac

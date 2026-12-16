@@ -1,0 +1,15 @@
+<svg version="1.1" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg">
+ <style transform="translate(0) scale(1) translate(0 -5e-4) scale(1) translate(-11 -12.4) scale(2)">.ColorScheme-Text {
+        color:#31363b;
+      }
+      .ColorScheme-Background {
+        color:#eff0f1;
+      }
+      .ColorScheme-Accent {
+        color:#3daee9;
+      }
+      .ColorScheme-ButtonText {
+        color:#31363b;
+      }</style>
+ <path transform="translate(0) scale(1) translate(0 -5e-4) scale(1) translate(-11 -12.4) scale(2)" d="m7.5 8.5c-1.099 0-2 0.9014-2 2 0 1.099 0.9014 2 2 2s2-0.9014 2-2c0-1.099-0.9014-2-2-2zm7 0c-1.099 0-2 0.9014-2 2 0 0.8053 0.5548 1.37 1.246 1.686-0.386 0.4736-0.8633 1.025-0.8633 1.025a0.5 0.5 0 0 0-0.08399 0.6894l0.6016 0.8008a0.5 0.5 0 0 0 0.6934 0.1035s2.135-1.499 2.363-3.918c0.02525-0.1269 0.04267-0.2553 0.04297-0.3848a0.5 0.5 0 0 0 0-2e-3c0-1.099-0.9014-2-2-2z" fill="#FF8000"/>
+</svg>

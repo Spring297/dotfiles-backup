@@ -1,0 +1,19 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = linux
+Target = linux-zen
+Target = linux-lts
+Target = linux-hardened
+Target = amd-ucode
+Target = intel-ucode
+Target = nvidia-open-dkms
+Target = nvidia-dkms
+Target = nvidia-utils
+Target = systemd
+
+[Action]
+Description = Midnight Maintenance: Identifying active kernel...
+When = PreTransaction
+Exec = /usr/local/bin/midnight-maintenance pre

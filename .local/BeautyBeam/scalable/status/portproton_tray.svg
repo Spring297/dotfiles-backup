@@ -1,0 +1,13 @@
+<svg version="1.1" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="a" y1=".5" y2=".5">
+   <stop stop-color="#00fffa" offset="0"/>
+   <stop stop-color="#0078ff" offset="1"/>
+  </linearGradient>
+ </defs>
+ <path transform="translate(-.00055 -.003299) scale(.3436) matrix(1.482 0 0 1.482 -13.04 -18.96)" d="m32 12.8c-10.58 0-19.2 8.623-19.2 19.2s8.623 19.2 19.2 19.2 19.2-8.623 19.2-19.2-8.623-19.2-19.2-19.2zm0 4.799c7.981 0 14.4 6.42 14.4 14.4s-6.42 14.4-14.4 14.4-14.4-6.42-14.4-14.4 6.42-14.4 14.4-14.4z" fill="url(#a)"/>
+ <path transform="translate(-.00055 -.003299) scale(.3436) matrix(1.482 0 0 1.482 -13.04 -18.96)" d="m17.6 16a8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8z" fill="url(#a)"/>
+ <path transform="translate(-.00055 -.003299) scale(.3436) matrix(1.482 0 0 1.482 -13.04 -18.96)" d="m43.2 12.8a8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8z" fill="url(#a)"/>
+ <path transform="translate(-.00055 -.003299) scale(.3436) matrix(1.482 0 0 1.482 -13.04 -18.96)" d="m35.2 40a8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8z" fill="url(#a)"/>
+ <path transform="translate(-.00055 -.003299) scale(.3436) matrix(1.482 0 0 1.482 -13.04 -18.96)" d="m32 27.2a4.8 4.8 0 0 0-4.801 4.801 4.8 4.8 0 0 0 4.801 4.801 4.8 4.8 0 0 0 4.801-4.801 4.8 4.8 0 0 0-4.801-4.801z" fill="url(#a)"/>
+</svg>

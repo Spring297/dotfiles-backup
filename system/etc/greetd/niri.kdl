@@ -1,0 +1,30 @@
+output "DP-1" {
+    mode "2560x1440"
+    position x=0 y=0
+}
+
+output "DP-2" {
+    mode "3440x1440"
+    position x=2560 y=0
+}
+
+layout {
+    gaps 0
+
+    focus-ring {
+        off
+    }
+
+    border {
+        off
+    }
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+spawn-at-startup "/etc/greetd/run-greeter.sh"
+
+binds {
+}

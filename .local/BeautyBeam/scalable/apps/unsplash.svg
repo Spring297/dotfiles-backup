@@ -1,0 +1,9 @@
+<svg version="1.1" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="a" x2="0" y1="1">
+   <stop stop-color="#dfb2f2" offset="0"/>
+   <stop stop-color="#f0dbf9" offset="1"/>
+  </linearGradient>
+ </defs>
+ <path transform="translate(.0049) scale(1)" d="m20.28 0a2 2 0 0 0-2 2v14.28a2 2 0 0 0 2 2h23.43a2 2 0 0 0 2-2v-14.28a2 2 0 0 0-2-2h-23.43zm-18.28 27.43a2 2 0 0 0-2 2v32.57a2 2 0 0 0 2 2h59.99a2 2 0 0 0 2-2v-32.57a2 2 0 0 0-2-2h-14.28a2 2 0 0 0-2 2v16.28h-27.43v-16.28a2 2 0 0 0-2-2h-14.28z" fill="url(#a)" stop-color="#000000" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

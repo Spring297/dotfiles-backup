@@ -1,0 +1,16 @@
+<svg version="1.1" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <style>.ColorScheme-Text { color:#ebdbb2; } .ColorScheme-Highlight { color:#458588; }</style>
+  <linearGradient id="a" x1="1" x2="0" y1="1">
+   <stop stop-color="#1d61ff" offset="0"/>
+   <stop stop-color="#f0f" offset="1"/>
+  </linearGradient>
+  <linearGradient id="b" x1="154.8" x2="172.5" y1="31.99" y2="8.2" gradientTransform="matrix(1.085 0 0 1.115 -149.6 13.71)" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#5433ff" offset="0"/>
+   <stop stop-color="#20bdff" offset=".5"/>
+   <stop stop-color="#a5fecb" offset="1"/>
+  </linearGradient>
+ </defs>
+ <path transform="translate(.4923 .4923) scale(.9846)" d="m32-0.5c-17.94 0-32.49 14.55-32.49 32.49 0.006032 17.94 14.55 32.51 32.49 32.51 17.94-0.006032 32.49-14.57 32.49-32.51 0-17.94-14.55-32.49-32.49-32.49zm-4.568 14.71c12.35 0 22.35 10 22.35 22.35s-10 22.35-22.35 22.35-22.35-10-22.35-22.35c2e-7 -12.35 10-22.35 22.35-22.35z" fill="url(#a)" stop-color="#000000"/>
+ <path transform="translate(.4923 .4923) scale(.9846)" d="m21.06 22.86v0.0048c-2.581 0.06962-4.978 2.163-4.978 5.005v17.4c0 3.789 4.259 6.245 7.539 4.35v0.0048l15.08-8.706c3.281-1.895 3.281-6.806 0-8.701l-15.08-8.705v0.0025c-0.82-0.4738-1.701-0.6779-2.561-0.6549z" fill="url(#b)" stroke-width="2.909"/>
+</svg>

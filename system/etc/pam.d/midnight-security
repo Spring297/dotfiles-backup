@@ -1,0 +1,4 @@
+#%PAM-1.0
+
+# Midnight Security session authentication
+auth include login

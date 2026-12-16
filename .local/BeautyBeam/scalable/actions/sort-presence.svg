@@ -1,0 +1,23 @@
+<svg version="1.1" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="a" y1="1">
+   <stop stop-color="#0061ff" offset="0"/>
+   <stop stop-color="#60efff" offset="1"/>
+  </linearGradient>
+  <linearGradient id="b" y1="1">
+   <stop stop-color="#f00" offset="0"/>
+   <stop stop-color="#ff0086" offset="1"/>
+  </linearGradient>
+  <linearGradient id="c" y1="1">
+   <stop stop-color="#0abe18" offset="0"/>
+   <stop stop-color="#3efb00" offset="1"/>
+  </linearGradient>
+ </defs>
+ <path transform="translate(0) scale(1) translate(0) scale(1) translate(0 -.00038) scale(1) translate(0 .00013)" d="m19 19.21c-0.575 0-1.049 0.4748-1.049 1.051v0.2422c0 0.576 0.4728 1.051 1.049 1.051h1.951c0.575 0 1.047-0.4748 1.047-1.051v-0.2422c0-0.575-0.4728-1.051-1.049-1.051z" fill="url(#b)"/>
+ <path transform="translate(0) scale(1) translate(0) scale(1) translate(0 -.00038) scale(1) translate(0 .00013)" d="m8.77 14.09c-0.576 0-1.051 0.4728-1.051 1.049v0.2441c0 0.576 0.4738 1.051 1.051 1.051h5.357c0.576 0 1.051-0.4758 1.051-1.051v-0.2441c0-0.576-0.4748-1.049-1.051-1.049z" fill="url(#a)"/>
+ <path transform="translate(0) scale(1) translate(0) scale(1) translate(0 -.00038) scale(1) translate(0 .00013)" d="m8.77 10.68c-0.576 0-1.051 0.4718-1.051 1.049v0.2441c0 0.576 0.4738 1.049 1.051 1.049h12.18c0.576 0 1.051-0.4728 1.051-1.049v-0.2441c0-0.576-0.4748-1.049-1.051-1.049z" fill="url(#a)"/>
+ <path transform="translate(0) scale(1) translate(0) scale(1) translate(0 -.00038) scale(1) translate(0 .00013)" d="m8.77 3.857c-0.576 0-1.051 0.4748-1.051 1.051v0.2441c0 0.576 0.4738 1.049 1.051 1.049h8.768c0.575 0 1.051-0.4728 1.051-1.049v-0.2441c0-0.576-0.4748-1.051-1.051-1.051z" fill="url(#a)"/>
+ <path transform="translate(0) scale(1) translate(0) scale(1) translate(0 -.00038) scale(1) translate(0 .00013)" d="m8.77 0.4473c-0.576 0-1.051 0.4748-1.051 1.051v0.2422c0 0.576 0.4738 1.051 1.051 1.051h12.18c0.576 0 1.051-0.4748 1.051-1.051v-0.2422c0-0.576-0.4748-1.051-1.051-1.051z" fill="url(#a)"/>
+ <path transform="translate(0) scale(1) translate(0) scale(1) translate(0 -.00038) scale(1) translate(0 .00013) scale(1)" d="m2.924 0.7656a2.926 2.926 0 0 0-2.924 2.924 2.924 2.924 0 0 0 2.924 2.924 2.92 2.92 0 0 0 2.92-2.924 2.922 2.922 0 0 0-2.92-2.924z" fill="url(#c)"/>
+ <path transform="translate(0) scale(1) translate(0) scale(1) translate(0 -.00038) scale(1) translate(0 .00013)" d="m2.924 11a2.925 2.925 0 0 0-2.924 2.926c0 0.775 0.3075 1.516 0.8555 2.064a2.922 2.922 0 0 0 4.133 0c0.548-0.548 0.8574-1.29 0.8574-2.064 0-0.776-0.3094-1.518-0.8574-2.066a2.92 2.92 0 0 0-2.064-0.8594z" fill="url(#b)"/>
+</svg>

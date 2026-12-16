@@ -6,6 +6,7 @@ import Quickshell
 Item {
     id: root
     property url wallpaper
+    property bool standby: false
     property string status: "AWAITING OPERATOR"
     property string username: "Spring"
     property bool busy: false
@@ -13,17 +14,29 @@ Item {
     property bool failed: false
     property string prompt: "Enter password"
     property bool echoResponse: false
-    onBusyChanged: if (!busy) password.forceActiveFocus()
-    signal submitted(string secret)
     readonly property string fontName: "JetBrainsMono Nerd Font"
+    signal submitted(string secret)
+
+    function restoreFocus() {
+        if (!standby && !busy) password.forceActiveFocus()
+    }
+    onBusyChanged: restoreFocus()
+    onStandbyChanged: restoreFocus()
+    function submit() {
+        if (standby || busy || granted || password.text.length === 0) return
+        let secret = password.text
+        password.clear()
+        submitted(secret)
+        restoreFocus()
+    }
+
     SystemClock { id: clock; precision: SystemClock.Seconds }
     Rectangle { anchors.fill: parent; color: "#0B0E24" }
     Image {
         anchors.fill: parent
         source: root.wallpaper
         fillMode: Image.PreserveAspectCrop
-        opacity: 0
-        Component.onCompleted: opacity = 1
+        opacity: status === Image.Ready ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: 900 } }
     }
     Rectangle { anchors.fill: parent; color: "#0B0E24"; opacity: 0.10 }
@@ -40,11 +53,12 @@ Item {
         anchors.left: parent.left; anchors.top: parent.top; anchors.margins: 40
         spacing: 8
         Text { text: "◈  M I D N I G H T  R A D I O"; color: "#F58BD8"; font.family: root.fontName; font.pixelSize: 20; font.bold: true }
-        Text { text: "AUTHENTICATION // FREQUENCY 01"; color: "#E4DDF7"; font.family: root.fontName; font.pixelSize: 15 }
+        Text { text: root.standby ? "STANDBY // FREQUENCY 02" : "AUTHENTICATION // FREQUENCY 01"; color: "#E4DDF7"; font.family: root.fontName; font.pixelSize: 15 }
     }
     Text { anchors.right: parent.right; anchors.top: parent.top; anchors.margins: 40; text: "● SYSTEM ONLINE"; color: "#A8E6CF"; font.family: root.fontName; font.pixelSize: 13 }
     Column {
         id: interfaceColumn
+        visible: !root.standby
         anchors.left: parent.left; anchors.leftMargin: Math.max(32, parent.width * 0.075)
         anchors.verticalCenter: parent.verticalCenter
         width: Math.min(580, parent.width - 80)
@@ -63,7 +77,11 @@ Item {
             width: parent.width; height: form.implicitHeight + 48; radius: 14
             color: "#ED17132F"; border.width: 2; border.color: root.granted ? "#A8E6CF" : root.failed ? "#FF527D" : root.busy ? "#F58BD8" : "#B56CFF"
             Behavior on border.color { ColorAnimation { duration: 250 } }
-            SequentialAnimation on border.width { loops: Animation.Infinite; NumberAnimation { to: 3; duration: 1800 } NumberAnimation { to: 1; duration: 1800 } }
+            SequentialAnimation on border.width {
+                loops: Animation.Infinite
+                NumberAnimation { to: 3; duration: 1800 }
+                NumberAnimation { to: 1; duration: 1800 }
+            }
             ColumnLayout {
                 id: form
                 anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; anchors.margins: 24
@@ -84,40 +102,36 @@ Item {
                 TextField {
                     id: password
                     Layout.fillWidth: true; implicitHeight: 60
-                    enabled: !root.busy
+                    enabled: !root.busy && !root.standby && !root.granted
                     echoMode: root.echoResponse ? TextInput.Normal : TextInput.Password
                     inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
                     placeholderText: root.prompt
                     placeholderTextColor: "#857B9F"; color: "#E4DDF7"
                     font.family: root.fontName; font.pixelSize: 19; leftPadding: 14
                     background: Rectangle { radius: 8; color: "#0B0E24"; border.color: password.activeFocus ? "#F58BD8" : "#49345F" }
-                    Component.onCompleted: forceActiveFocus()
+                    Component.onCompleted: root.restoreFocus()
                     onAccepted: root.submit()
                 }
                 Button {
                     id: loginButton
                     Layout.fillWidth: true; implicitHeight: 56
-                    enabled: !root.busy && password.text.length > 0
+                    enabled: !root.standby && !root.busy && !root.granted && password.text.length > 0
                     onClicked: root.submit()
                     contentItem: Text { text: root.granted ? "ACCESS GRANTED" : root.busy ? "AUTHENTICATING..." : "INITIATE TRANSMISSION"; color: "#0B0E24"; font.family: root.fontName; font.bold: true; font.pixelSize: 14; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
-                    background: Rectangle { radius: 8; color: loginButton.down ? "#68B8FF" : loginButton.hovered ? "#F58BD8" : "#B56CFF"; opacity: loginButton.enabled ? 1 : 0.5; Behavior on color { ColorAnimation { duration: 160 } } }
+                    background: Rectangle { radius: 8; color: root.granted ? "#A8E6CF" : loginButton.down ? "#68B8FF" : loginButton.hovered ? "#F58BD8" : "#B56CFF"; opacity: loginButton.enabled || root.granted ? 1 : 0.5; Behavior on color { ColorAnimation { duration: 160 } } }
                 }
                 Text { text: "SESSION // NIRI"; color: "#857B9F"; font.family: root.fontName; font.pixelSize: 15 }
                 Text { Layout.fillWidth: true; text: "● " + root.status; wrapMode: Text.WordWrap; color: root.failed ? "#FF527D" : root.busy && !root.granted ? "#F58BD8" : "#A8E6CF"; font.family: root.fontName; font.pixelSize: 15 }
             }
         }
     }
-    Rectangle {
-        anchors.fill: parent; color: "black"; z: 100
-        opacity: root.granted ? 1 : 0
-        Behavior on opacity { SequentialAnimation { PauseAnimation { duration: 650 } NumberAnimation { duration: 450 } } }
-    }
-    function submit() {
-        if (busy || password.text.length === 0) return
-        let secret = password.text
-        password.clear()
-        submitted(secret)
-        password.forceActiveFocus()
+    Column {
+        anchors.centerIn: parent
+        visible: root.standby
+        spacing: 16
+        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "◈"; color: "#F58BD8"; font.pixelSize: 72 }
+        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "M I D N I G H T  R A D I O"; color: "#E4DDF7"; font.family: root.fontName; font.pixelSize: 28; font.bold: true }
+        Text { anchors.horizontalCenter: parent.horizontalCenter; text: root.granted ? "● TRANSMISSION AUTHORIZED" : "● AWAITING OPERATOR AUTHENTICATION"; color: root.granted ? "#A8E6CF" : "#857B9F"; font.family: root.fontName; font.pixelSize: 14 }
     }
     Column {
         anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.margins: 40
@@ -126,4 +140,9 @@ Item {
         Text { anchors.right: parent.right; text: Qt.formatDateTime(clock.date, "dddd // MMMM dd").toUpperCase(); color: "#F58BD8"; font.family: root.fontName; font.pixelSize: 15 }
     }
     Text { anchors.left: parent.left; anchors.bottom: parent.bottom; anchors.margins: 40; text: "MIDNIGHT AUTHENTICATION // ARCH LINUX"; color: "#857B9F"; font.family: root.fontName; font.pixelSize: 11 }
+    Rectangle {
+        anchors.fill: parent; color: "black"; z: 100
+        opacity: root.granted ? 1 : 0
+        Behavior on opacity { SequentialAnimation { PauseAnimation { duration: 650 } NumberAnimation { duration: 450 } } }
+    }
 }
