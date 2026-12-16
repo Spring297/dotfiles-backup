@@ -5,6 +5,8 @@ cursor {
 
 spawn-at-startup "quickshell"
 spawn-at-startup "python" "/home/Spring/.config/quickshell/scripts/midnight-radio.py"
+spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
+spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
 
 prefer-no-csd
 
@@ -151,7 +153,7 @@ binds {
 
     Mod+O { spawn "firefox"; }
     Mod+S { spawn "steam"; }
-    Mod+V { spawn "vesktop-bin"; }
+    Mod+V { spawn "quickshell" "ipc" "call" "archive" "toggle"; }
 
     Mod+Q repeat=false { close-window; }
 

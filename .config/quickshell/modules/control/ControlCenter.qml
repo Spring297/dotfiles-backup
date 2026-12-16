@@ -56,7 +56,8 @@ PanelWindow {
         openAnimation.stop()
 
         sessionControls.reset()
-
+        midnightTray.reset
+        
         closeAnimation.restart()
         opened = false
     }
@@ -230,6 +231,15 @@ PanelWindow {
                     AudioControls {
                         Layout.fillWidth: true
                     }
+
+                    Playback {
+                        id: playback
+
+                         
+                        Layout.fillWidth: true
+
+                        }
+
 
                     Rectangle {
                         Layout.fillWidth: true
@@ -406,6 +416,18 @@ PanelWindow {
                         color: "#35264F"
                     }
 
+                    
+                    Tray { 
+                        id: midnightTray
+
+
+                        Layout.fillWidth: true
+
+
+                        parentWindow: root
+
+                    }
+                    
                     // Session management
 
                     SessionControls {

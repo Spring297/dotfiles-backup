@@ -100,7 +100,7 @@ ColumnLayout {
     }
 
     Text {
-        text: "03 // SESSION MANAGEMENT"
+        text: "04 // SESSION MANAGEMENT"
 
         color: Theme.muted
         font.family: Theme.fontFamily
