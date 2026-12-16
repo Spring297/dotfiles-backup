@@ -5,3 +5,4 @@ singleton Notifications 1.0 Notifications.qml
 singleton Maintenance 1.0 Maintenance.qml
 singleton Frequency 1.0 Frequency.qml
 singleton Clipboard 1.0 Clipboard.qml
+singleton Idle 1.0 Idle.qml

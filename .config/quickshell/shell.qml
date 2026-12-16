@@ -12,6 +12,7 @@ import "services"
 ShellRoot {
     Component.onCompleted: {
         Maintenance.refresh()
+        console.log("Midnight Idle", Idle.monitoring)
     }
 
     Variants {

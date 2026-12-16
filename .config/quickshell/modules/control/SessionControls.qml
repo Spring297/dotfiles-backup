@@ -61,7 +61,7 @@ ColumnLayout {
 
         switch (action) {
         case "LOCK":
-            Quickshell.execDetached(["swaylock"])
+            Quickshell.execDetached(["env", "QS_DISABLE_FILE_WATCHER=1", "quickshell", "--no-duplicate", "-p", "/home/Spring/.config/midnight-security/shell.qml"])
             break
 
         case "SUSPEND":

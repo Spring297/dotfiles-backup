@@ -437,6 +437,12 @@ PanelWindow {
 
                         onCloseRequested: root.close()
                     }
+                      
+                    IdleControls {
+                        Layout.fillWidth: true 
+
+                    }
+
 
                     Rectangle {
                         Layout.fillWidth: true
