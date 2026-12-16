@@ -4,6 +4,7 @@ import "modules/bar"
 import "modules/wallpaper"
 import "modules/launcher"
 import "modules/notifications"
+import "modules/frequency"
 import "services"
 
 ShellRoot {
@@ -21,6 +22,12 @@ ShellRoot {
         model: Quickshell.screens
 
         Bar {}
+    }
+
+    Variants {
+        model: Quickshell.screens
+
+        FrequencyOverlay {}
     }
 
     Launcher {}

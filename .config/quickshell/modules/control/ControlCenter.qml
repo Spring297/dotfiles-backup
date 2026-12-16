@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Controls
 import "../../theme"
 import "../../services"
 
@@ -42,6 +43,9 @@ PanelWindow {
     function open() {
         closeAnimation.stop()
 
+        sessionControls.reset()
+        scrollArea.contentY = 0
+
         opened = true
 
         openAnimation.restart()
@@ -50,6 +54,8 @@ PanelWindow {
 
     function close() {
         openAnimation.stop()
+
+        sessionControls.reset()
 
         closeAnimation.restart()
         opened = false
@@ -61,7 +67,12 @@ PanelWindow {
         anchors.fill: parent
         focus: true
 
-        Keys.onEscapePressed: root.close()
+        Keys.onEscapePressed: {
+            if (sessionControls.pendingAction !== "")
+                sessionControls.reset()
+            else
+                root.close()
+        }
 
         Rectangle {
             id: backdrop
@@ -82,7 +93,12 @@ PanelWindow {
 
             width: 440
 
-            height: content.implicitHeight + 48
+            height: Math.min(
+                content.implicitHeight + 48,
+                parent.height
+                    - anchors.topMargin
+                    - Theme.margin * 2
+            )
 
             anchors.horizontalCenter:
                 parent.horizontalCenter
@@ -111,247 +127,322 @@ PanelWindow {
                 anchors.fill: parent
             }
 
-            ColumnLayout {
-                id: content
+            Flickable {
+                id: scrollArea
 
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.top: parent.top
+                anchors.fill: parent
                 anchors.margins: 24
 
-                spacing: 16
+                contentWidth: width
+                contentHeight: content.implicitHeight
 
-                // Station identification
+                clip: true
 
-                RowLayout {
-                    Layout.fillWidth: true
+                boundsBehavior: Flickable.StopAtBounds
 
-                    Text {
-                        text: "◈ M I D N I G H T"
+                interactive: contentHeight > height
 
-                        color: Theme.pink
-                        font.family: Theme.fontFamily
-                        font.pixelSize: 20
-                        font.bold: true
+                ScrollBar.vertical: ScrollBar {
+                    policy: ScrollBar.AsNeeded
+                }
+
+                ColumnLayout {
+                    id: content
+
+                    width: scrollArea.width
+
+                    spacing: 16
+
+                    // Station identification
+
+                    RowLayout {
+                        Layout.fillWidth: true
+
+                        Text {
+                            text: "◈ M I D N I G H T"
+
+                            color: Theme.pink
+                            font.family: Theme.fontFamily
+                            font.pixelSize: 20
+                            font.bold: true
+                        }
+
+                        Item {
+                            Layout.fillWidth: true
+                        }
+
+                        Text {
+                            text: "×"
+
+                            color: closeMouse.containsMouse
+                                ? Theme.pink
+                                : Theme.muted
+
+                            font.pixelSize: 24
+
+                            MouseArea {
+                                id: closeMouse
+
+                                anchors.fill: parent
+
+                                hoverEnabled: true
+
+                                cursorShape:
+                                    Qt.PointingHandCursor
+
+                                onClicked: root.close()
+                            }
+                        }
                     }
 
-                    Item {
+                    RowLayout {
+                        Layout.fillWidth: true
+
+                        Text {
+                            text: "C O N T R O L // 01"
+
+                            color: Theme.purple
+                            font.family: Theme.fontFamily
+                            font.pixelSize: 11
+                        }
+
+                        Item {
+                            Layout.fillWidth: true
+                        }
+
+                        Text {
+                            text: "● CONNECTED"
+
+                            color: "#A8E6CF"
+                            font.family: Theme.fontFamily
+                            font.pixelSize: 10
+                            font.bold: true
+                        }
+                    }
+
+                    Rectangle {
+                        Layout.fillWidth: true
+
+                        implicitHeight: 1
+                        color: "#35264F"
+                    }
+
+                    AudioControls {
                         Layout.fillWidth: true
                     }
 
+                    Rectangle {
+                        Layout.fillWidth: true
+
+                        implicitHeight: 1
+                        color: "#35264F"
+                    }
+
+                    // Notification controls
+
                     Text {
-                        text: "×"
+                        text: "02 // SIGNAL MANAGEMENT"
 
-                        color: closeMouse.containsMouse
-                            ? Theme.pink
-                            : Theme.muted
+                        color: Theme.muted
+                        font.family: Theme.fontFamily
+                        font.pixelSize: 11
+                        font.bold: true
+                    }
 
-                        font.pixelSize: 24
+                    Rectangle {
+                        Layout.fillWidth: true
+
+                        implicitHeight: 62
+                        radius: 8
+
+                        color: dndMouse.containsMouse
+                            ? "#35264F"
+                            : Notifications.doNotDisturb
+                                ? "#29203F"
+                                : "#211A37"
+
+                        border.width: 1
+
+                        border.color:
+                            Notifications.doNotDisturb
+                                ? Theme.pink
+                                : "#35264F"
+
+                        RowLayout {
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+
+                            anchors.leftMargin: 12
+                            anchors.rightMargin: 12
+
+                            anchors.verticalCenter:
+                                parent.verticalCenter
+
+                            height: implicitHeight
+
+                            spacing: 12
+
+                            Text {
+                                Layout.alignment:
+                                    Qt.AlignVCenter
+
+                                text:
+                                    Notifications.doNotDisturb
+                                    ? "󰂛"
+                                    : "󰂚"
+
+                                color: Theme.pink
+                                font.family: Theme.fontFamily
+                                font.pixelSize: 22
+                            }
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+
+                                Layout.alignment:
+                                    Qt.AlignVCenter
+
+                                spacing: 4
+
+                                Text {
+                                    text: "DO NOT DISTURB"
+
+                                    color: Theme.foreground
+                                    font.family:
+                                        Theme.fontFamily
+
+                                    font.pixelSize: 12
+                                    font.bold: true
+                                }
+
+                                Text {
+                                    text:
+                                        Notifications.doNotDisturb
+                                        ? "Signals suppressed"
+                                        : "Receiving signals"
+
+                                    color: Theme.muted
+                                    font.family:
+                                        Theme.fontFamily
+
+                                    font.pixelSize: 10
+                                }
+                            }
+
+                            Rectangle {
+                                Layout.alignment:
+                                    Qt.AlignVCenter
+
+                                implicitWidth: 34
+                                implicitHeight: 18
+
+                                radius: 9
+
+                                color:
+                                    Notifications.doNotDisturb
+                                    ? Theme.purple
+                                    : "#35264F"
+
+                                Rectangle {
+                                    width: 12
+                                    height: 12
+                                    radius: 6
+
+                                    anchors.verticalCenter:
+                                        parent.verticalCenter
+
+                                    x: Notifications.doNotDisturb
+                                        ? parent.width
+                                            - width - 3
+                                        : 3
+
+                                    color: Theme.foreground
+
+                                    Behavior on x {
+                                        NumberAnimation {
+                                            duration: 180
+
+                                            easing.type:
+                                                Easing.OutCubic
+                                        }
+                                    }
+                                }
+
+                                Behavior on color {
+                                    ColorAnimation {
+                                        duration: 180
+                                    }
+                                }
+                            }
+                        }
 
                         MouseArea {
-                            id: closeMouse
+                            id: dndMouse
 
                             anchors.fill: parent
 
                             hoverEnabled: true
+
                             cursorShape:
                                 Qt.PointingHandCursor
 
-                            onClicked: root.close()
+                            onClicked: {
+                                Notifications.doNotDisturb =
+                                    !Notifications.doNotDisturb
+                            }
+                        }
+
+                        Behavior on color {
+                            ColorAnimation {
+                                duration: 140
+                            }
                         }
                     }
-                }
 
-                RowLayout {
-                    Layout.fillWidth: true
-
-                    Text {
-                        text: "C O N T R O L // 01"
-
-                        color: Theme.purple
-                        font.family: Theme.fontFamily
-                        font.pixelSize: 11
-                    }
-
-                    Item {
+                    Rectangle {
                         Layout.fillWidth: true
+
+                        implicitHeight: 1
+                        color: "#35264F"
+                    }
+
+                    // Session management
+
+                    SessionControls {
+                        id: sessionControls
+
+                        Layout.fillWidth: true
+
+                        onCloseRequested: root.close()
+                    }
+
+                    Rectangle {
+                        Layout.fillWidth: true
+
+                        implicitHeight: 1
+                        color: "#35264F"
                     }
 
                     Text {
-                        text: "● CONNECTED"
+                        text:
+                            sessionControls.pendingAction !== ""
+                            ? "◈ AWAITING AUTHORIZATION"
+                            : "◈ AWAITING OPERATOR INPUT"
 
-                        color: "#A8E6CF"
+                        color:
+                            sessionControls.pendingAction !== ""
+                            ? "#FFBF69"
+                            : Theme.muted
+
                         font.family: Theme.fontFamily
                         font.pixelSize: 10
-                        font.bold: true
-                    }
-                }
 
-                Rectangle {
-                    Layout.fillWidth: true
-
-                    implicitHeight: 1
-                    color: "#35264F"
-                }
-
-                AudioControls {
-                    Layout.fillWidth: true
-                }
-
-                Rectangle {
-                    Layout.fillWidth: true
-
-                    implicitHeight: 1
-                    color: "#35264F"
-                }
-
-                // Notification controls
-
-                Text {
-                    text: "02 // SIGNAL MANAGEMENT"
-
-                    color: Theme.muted
-                    font.family: Theme.fontFamily
-                    font.pixelSize: 11
-                    font.bold: true
-                }
-
-                Rectangle {
-                    Layout.fillWidth: true
-
-                    implicitHeight: 62
-                    radius: 8
-
-                    color: dndMouse.containsMouse
-                        ? "#35264F"
-                        : Notifications.doNotDisturb
-                            ? "#29203F"
-                            : "#211A37"
-
-                    border.width: 1
-
-                    border.color:
-                        Notifications.doNotDisturb
-                            ? Theme.pink
-                            : "#35264F"
-
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.margins: 12
-
-                        spacing: 12
-
-                        Text {
-                            text: Notifications.doNotDisturb
-                                ? "󰂛"
-                                : "󰂚"
-
-                            color: Theme.pink
-                            font.family: Theme.fontFamily
-                            font.pixelSize: 22
-                        }
-
-                        ColumnLayout {
-                            Layout.fillWidth: true
-                            spacing: 4
-
-                            Text {
-                                text: "DO NOT DISTURB"
-
-                                color: Theme.foreground
-                                font.family: Theme.fontFamily
-                                font.pixelSize: 12
-                                font.bold: true
-                            }
-
-                            Text {
-                                text:
-                                    Notifications.doNotDisturb
-                                    ? "Signals suppressed"
-                                    : "Receiving signals"
-
-                                color: Theme.muted
-                                font.family: Theme.fontFamily
-                                font.pixelSize: 10
-                            }
-                        }
-
-                        Rectangle {
-                            implicitWidth: 34
-                            implicitHeight: 18
-
-                            radius: 9
-
-                            color:
-                                Notifications.doNotDisturb
-                                ? Theme.purple
-                                : "#35264F"
-
-                            Rectangle {
-                                width: 12
-                                height: 12
-                                radius: 6
-
-                                anchors.verticalCenter:
-                                    parent.verticalCenter
-
-                                x: Notifications.doNotDisturb
-                                    ? parent.width - width - 3
-                                    : 3
-
-                                color: Theme.foreground
-
-                                Behavior on x {
-                                    NumberAnimation {
-                                        duration: 180
-                                        easing.type:
-                                            Easing.OutCubic
-                                    }
-                                }
-                            }
-
-                            Behavior on color {
-                                ColorAnimation {
-                                    duration: 180
-                                }
+                        Behavior on color {
+                            ColorAnimation {
+                                duration: 180
                             }
                         }
                     }
-
-                    MouseArea {
-                        id: dndMouse
-
-                        anchors.fill: parent
-
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-
-                        onClicked: {
-                            Notifications.doNotDisturb =
-                                !Notifications.doNotDisturb
-                        }
-                    }
-
-                    Behavior on color {
-                        ColorAnimation {
-                            duration: 140
-                        }
-                    }
-                }
-
-                Rectangle {
-                    Layout.fillWidth: true
-
-                    implicitHeight: 1
-                    color: "#35264F"
-                }
-
-                Text {
-                    text: "◈ AWAITING OPERATOR INPUT"
-
-                    color: Theme.muted
-                    font.family: Theme.fontFamily
-                    font.pixelSize: 10
                 }
             }
         }
